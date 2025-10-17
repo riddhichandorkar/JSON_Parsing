@@ -1,0 +1,86 @@
+{
+    "unicast": "172.18.9.117",                 // Unicast IP address of this node
+    "logging": {                               // Logging configuration
+        "level": "debug",                      // Log verbosity level
+        "console": "true",                     // Enable logging to console
+        "file": {                              // File logging configuration
+            "enable": "true",                  // Enable logging to a file
+            "path": "/tmp/vsomeip.log"         // Path to the log file
+        },
+        "dlt": "false"                         // Use DLT (Diagnostic Log and Trace)
+    },
+    "applications": [                          // List of applications running on this node
+        {
+            "name": "gateway",                 // Application name
+            "id": "0x2405"                     // Application ID in hex
+        },
+        {
+            "name": "dcm",
+            "id": "0x2406"
+        },
+        {
+            "name": "cluster",
+            "id": "0x2407"
+        }
+    ],
+    "services": [                              // List of services provided by applications
+        {
+            "service": "0x4609",               // Service ID
+            "instance": "0x2000",              // Instance ID
+            "unreliable": "30509",             // Port for unreliable communication
+            "events": [                        // Events published by this service
+                {
+                    "event": "0x2020",         // Event ID
+                    "is_field": "false",       // Event is not a field
+                    "update-cycle": 2000,      // Event update cycle in milliseconds
+                    "is_reliable": "false"     // Event is unreliable
+                }
+            ],
+            "eventgroups": [                   // Event groups for multicast/reliability
+                {
+                    "eventgroup": "0x0002",    // Event group ID
+                    "events": [
+                        "0x2020"               // Events included in this group
+                    ],
+                    "is_multicast": "true"     // Event group uses multicast
+                }
+            ]
+        },
+        {
+            "service": "0x460A",
+            "instance": "0x2001",
+            "unreliable": "30509",
+            "events": [
+                {
+                    "event": "0x2021",
+                    "is_field": "false",
+                    "update-cycle": 2000,
+                    "is_reliable": "false"
+                }
+            ],
+            "eventgroups": [
+                {
+                    "eventgroup": "0x0003",
+                    "events": [
+                        "0x2021"
+                    ],
+                    "is_multicast": "true"
+                }
+            ]
+        }
+    ],
+    "routing": "gateway",                      // Routing type
+    "service-discovery": {                     // Service discovery configuration
+        "enable": "true",                      // Enable service discovery
+        "multicast": "224.224.224.245",        // Multicast address for discovery
+        "port": "30490",                       // Port for service discovery
+        "protocol": "udp",                     // Protocol used
+        "initial_delay_min": "10",             // Minimum initial delay in ms
+        "initial_delay_max": "100",            // Maximum initial delay in ms
+        "repetitions_base_delay": "200",       // Base delay for repeated messages
+        "repetitions_max": "3",                // Maximum repetitions
+        "ttl": "3",                            // Time-to-live for messages
+        "cyclic_offer_delay": "2000",          // Delay between cyclic offers
+        "request_response_delay": "1500"       // Delay for request-response
+    }
+}
